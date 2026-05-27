@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Luxury Coffee Rating App</title>
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>☕ Luxury Coffee Rating App</h1>
+
+    <div class="top-bar">
+
+        <input type="text"
+               id="searchInput"
+               placeholder="Search Coffee..."
+               onkeyup="searchCoffee()">
+
+    </div>
+
+    <div class="coffee-grid">
+
+        {% if coffees %}
+
+        {% set max_vote = coffees[0].votes %}
+
+        {% for coffee in coffees %}
+
+        <div class="coffee-card">
+
+            {% if loop.index == 1 %}
+
+            <div class="top-badge gold">
+
+                🏆 #1 Best Coffee
+
+            </div>
+
+            {% elif loop.index == 2 %}
+
+            <div class="top-badge silver">
+
+                ⭐ #2 Trending
+
+            </div>
+
+            {% endif %}
+
+            <!-- IMAGE -->
+
+            <div class="coffee-image">
+
+                {% if coffee.name == 'Espresso' %}
+
+                <img src="https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg"
+                     alt="Espresso">
+
+                {% elif coffee.name == 'Cappuccino' %}
+
+                <img src="https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg"
+                     alt="Cappuccino">
+
+                {% elif coffee.name == 'Latte' %}
+
+                <img src="https://images.pexels.com/photos/374885/pexels-photo-374885.jpeg"
+                     alt="Latte">
+
+                {% elif coffee.name == 'Mocha' %}
+
+                <img src="https://images.pexels.com/photos/585750/pexels-photo-585750.jpeg"
+                     alt="Mocha">
+
+                {% elif coffee.name == 'Americano' %}
+
+                <img src="https://tse3.mm.bing.net/th/id/OIP.ryeVy9b0ttNz9ZAzY38TiQHaFE?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
+                     alt="Americano">
+
+                {% elif coffee.name == 'Macchiato' %}
+
+                <img src="https://images.pexels.com/photos/2074130/pexels-photo-2074130.jpeg"
+                     alt="Macchiato">
+
+                {% elif coffee.name == 'Flat White' %}
+
+                <img src="https://images.pexels.com/photos/977876/pexels-photo-977876.jpeg"
+                     alt="Flat White">
+
+                {% elif coffee.name == 'Irish Coffee' %}
+
+                <img src="https://images.pexels.com/photos/1194030/pexels-photo-1194030.jpeg"
+                     alt="Irish Coffee">
+
+                {% elif coffee.name == 'Cold Coffee' %}
+
+                <img src="https://images.pexels.com/photos/2615323/pexels-photo-2615323.jpeg"
+                     alt="Cold Coffee">
+
+                {% elif coffee.name == 'Affogato' %}
+
+                <img src="https://images.pexels.com/photos/2067396/pexels-photo-2067396.jpeg"
+                     alt="Affogato">
+
+                {% elif coffee.name == 'Turkish Coffee' %}
+
+                <img src="https://images.pexels.com/photos/324028/pexels-photo-324028.jpeg"
+                     alt="Turkish Coffee">
+
+                {% elif coffee.name == 'Cafe au Lait' %}
+
+                <img src="https://images.pexels.com/photos/894695/pexels-photo-894695.jpeg"
+                     alt="Cafe au Lait">
+
+                {% elif coffee.name == 'Vienna Coffee' %}
+
+                <img src="https://images.pexels.com/photos/851555/pexels-photo-851555.jpeg"
+                     alt="Vienna Coffee">
+
+                {% elif coffee.name == 'Iced Latte' %}
+
+                <img src="https://images.pexels.com/photos/103566/pexels-photo-103566.jpeg"
+                     alt="Iced Latte">
+
+                {% elif coffee.name == 'Black Coffee' %}
+
+                <img src="https://images.pexels.com/photos/672630/pexels-photo-672630.jpeg"
+                     alt="Black Coffee">
+
+                {% elif coffee.name == 'Doppio' %}
+
+                <img src="https://images.pexels.com/photos/685527/pexels-photo-685527.jpeg"
+                     alt="Doppio">
+
+                {% elif coffee.name == 'Ristretto' %}
+
+                <img src="https://blogstudio.s3.theshoppad.net/coffeeheroau/10897ed60052f2aa1a495aa1c02a8ce6.jpg"
+                     alt="Ristretto">
+
+                {% elif coffee.name == 'Frappe' %}
+
+                <img src="https://images.pexels.com/photos/1627933/pexels-photo-1627933.jpeg"
+                     alt="Frappe">
+
+                {% elif coffee.name == 'Bulletproof Coffee' %}
+
+                <img src="https://www.quantifiedbob.com/wp-content/uploads/2018/12/bulletproof-coffee.png"
+                     alt="Bulletproof Coffee">
+
+                {% elif coffee.name == 'Cortado' %}
+
+                <img src="https://images.pexels.com/photos/374757/pexels-photo-374757.jpeg"
+                     alt="Cortado">
+
+                {% elif coffee.name == 'Nitro Cold Brew' %}
+
+                <img src="https://images.pexels.com/photos/2074122/pexels-photo-2074122.jpeg"
+                     alt="Nitro Cold Brew">
+
+                {% elif coffee.name == 'Caramel Latte' %}
+
+                <img src="https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg"
+                     alt="Caramel Latte">
+
+                {% elif coffee.name == 'Hazelnut Coffee' %}
+
+                <img src="https://images.pexels.com/photos/302902/pexels-photo-302902.jpeg"
+                     alt="Hazelnut Coffee">
+
+                {% elif coffee.name == 'Vanilla Latte' %}
+
+                <img src="https://images.pexels.com/photos/977882/pexels-photo-977882.jpeg"
+                     alt="Vanilla Latte">
+
+                {% elif coffee.name == 'Chocolate Mocha' %}
+
+                <img src="https://images.pexels.com/photos/585753/pexels-photo-585753.jpeg"
+                     alt="Chocolate Mocha">
+
+                {% else %}
+
+                <img src="https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg"
+                     alt="Coffee">
+
+                {% endif %}
+
+            </div>
+
+            <h2 class="coffee-name">
+
+                {{ coffee.name }}
+
+            </h2>
+
+            <p class="coffee-desc">
+
+                Premium handcrafted coffee loved by users.
+
+            </p>
+
+            <div class="vote-section">
+
+                <div class="vote-count">
+
+                    {{ coffee.votes }}
+
+                </div>
+
+                <span>Votes</span>
+
+            </div>
+
+            <div class="progress-bar">
+
+                <div class="progress"
+                     style="width: {{ (coffee.votes / (max_vote if max_vote > 0 else 1)) * 100 }}%">
+
+                </div>
+
+            </div>
+
+            <a href="/vote/{{ coffee.id }}">
+
+                <button>
+
+                    👍 Vote Now
+
+                </button>
+
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<script>
+
+function searchCoffee() {
+
+    let input =
+        document.getElementById('searchInput')
+        .value
+        .toLowerCase();
+
+    let cards =
+        document.querySelectorAll('.coffee-card');
+
+    cards.forEach(card => {
+
+        let name =
+            card.querySelector('.coffee-name')
+            .innerText
+            .toLowerCase();
+
+        if(name.includes(input)) {
+
+            card.style.display = 'block';
+
+        } else {
+
+            card.style.display = 'none';
+        }
+    });
+}
+
+</script>
+
+</body>
+
+</html>
